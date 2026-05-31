@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUNTLET — Profil</title>
+<link rel="stylesheet" href="assets/gauntlet.css">
+<link rel="stylesheet" href="assets/covers.css">
+<style>
+.prof{ display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:start; }
+@media(max-width:920px){ .prof{ grid-template-columns:1fr; } }
+
+/* profile card */
+.pcard{ padding:28px 24px; text-align:center; }
+.pcard .big-av{ width:104px; height:104px; border-radius:50%; margin:0 auto 16px; background:conic-gradient(from 300deg,#38bdf8,#06294a,#38bdf8); border:2px solid var(--line-2); box-shadow:0 0 30px rgba(56,189,248,.25); }
+.pcard .pname{ font-family:var(--ff-disp); font-weight:700; font-size:26px; letter-spacing:-.01em; }
+.pcard .ptag{ font-family:var(--ff-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-top:5px; }
+.pcard .pbadges{ display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+.pstats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+.pstat{ padding:16px 14px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line); }
+.pstat b{ display:block; font-family:var(--ff-disp); font-weight:700; font-size:24px; }
+.pstat span{ font-family:var(--ff-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); }
+
+/* steam card */
+.steam{ padding:26px; }
+.steam-head{ display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+.steam-emblem{ width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:#0e1620; border:1px solid var(--line-2); color:var(--ink-2); }
+.steam-emblem svg{ width:26px; height:26px; }
+.steam-head .st{ font-family:var(--ff-disp); font-weight:700; font-size:20px; }
+.steam-head .ss{ font-size:13px; color:var(--ink-3); }
+.placeholder-note{ font-family:var(--ff-mono); font-size:10px; letter-spacing:.06em; color:var(--ink-4); margin-top:4px; }
+
+.steam-disc{ margin-top:22px; padding:26px; border-radius:var(--r); border:1.5px dashed var(--line-2); text-align:center; }
+.steam-disc p{ color:var(--ink-2); font-size:15px; max-width:380px; margin:0 auto 20px; }
+.btn-steam{ display:inline-flex; align-items:center; gap:12px; padding:15px 26px; border-radius:999px; font-family:var(--ff-disp); font-weight:700; font-size:16px; background:linear-gradient(180deg,#1b2838,#0f1722); border:1px solid #2a3f54; color:#cfe2f0; transition:.16s; }
+.btn-steam:hover{ border-color:var(--cyan-dim); box-shadow:0 0 24px -8px rgba(42,248,224,.4); transform:translateY(-1px); }
+.btn-steam svg{ width:22px; height:22px; }
+
+.steam-conn{ display:none; margin-top:22px; }
+.steam-conn.show{ display:block; }
+.steam-disc.hide{ display:none; }
+.conn-user{ display:flex; align-items:center; gap:14px; padding:16px; border-radius:var(--r); background:var(--panel-2); border:1px solid rgba(42,248,224,.25); }
+.conn-user .cav{ width:52px; height:52px; border-radius:10px; background:conic-gradient(from 200deg,#2a4860,#0e1620); border:1px solid var(--line-2); flex:none; }
+.conn-user .cu-n{ font-family:var(--ff-disp); font-weight:700; font-size:17px; }
+.conn-user .cu-s{ font-family:var(--ff-mono); font-size:11px; color:var(--ink-3); letter-spacing:.08em; }
+
+.lib-head{ display:flex; align-items:center; justify-content:space-between; margin:24px 0 14px; }
+.lib-head .t{ font-family:var(--ff-disp); font-weight:700; font-size:16px; }
+.steam-lib{ display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+@media(max-width:560px){ .steam-lib{ grid-template-columns:repeat(3,1fr); } }
+.steam-lib .cover .cv-label{ padding:8px 9px 7px; }
+.steam-lib .cover .cv-name{ font-size:11px; }
+.steam-lib .cover .cv-tag{ display:none; }
+
+/* recent runs */
+.sect-t{ font-family:var(--ff-disp); font-weight:700; font-size:18px; margin:30px 0 14px; }
+.rr{ display:flex; align-items:center; gap:16px; padding:14px 18px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line); margin-bottom:8px; }
+.rr .rth{ width:34px; aspect-ratio:3/4; border-radius:6px; overflow:hidden; position:relative; flex:none; border:1px solid var(--line-2); }
+.rr .rth .cv-art{ position:absolute; inset:0; }
+.rr .rn{ flex:1; font-family:var(--ff-disp); font-weight:600; font-size:15px; }
+.rr .rn small{ display:block; font-family:var(--ff-mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:400; margin-top:2px; }
+.rr .rt{ font-family:var(--ff-mono); font-weight:700; font-size:15px; }
+.rr .rs{ font-family:var(--ff-mono); font-size:12px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="logo"><span class="g">G</span>AUNTLET</a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="dashboard.html" class="nav-link">Mes playlists</a>
+    <a href="create.html" class="nav-link">Créer</a>
+    <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+    <a href="profile.html" class="nav-link active">Profil</a>
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <a href="create.html" class="btn btn-primary btn-sm">Créer ma playlist</a>
+    <a href="profile.html" class="avatar-chip"><span class="av"></span><span class="nm">NOVAX</span></a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Ton compte</span>
+        <h1 class="page-title">Profil</h1>
+      </div>
+    </div>
+
+    <div class="prof">
+      <!-- profile card -->
+      <aside class="card pcard">
+        <div class="big-av"></div>
+        <div class="pname">NOVAX</div>
+        <div class="ptag">FR · membre depuis 2025</div>
+        <div class="pbadges">
+          <span class="chip live"><span class="dot"></span>Rang 05</span>
+          <span class="chip violet"><span class="dot" style="background:var(--violet-2)"></span>Speedrunner</span>
+        </div>
+        <div class="pstats">
+          <div class="pstat"><b class="tnum">41</b><span>Runs joués</span></div>
+          <div class="pstat"><b class="tnum accent">#3</b><span>Meilleur rang</span></div>
+          <div class="pstat"><b class="tnum">16:33</b><span>Meilleur temps</span></div>
+          <div class="pstat"><b class="tnum">68%</b><span>Taux de victoire</span></div>
+        </div>
+      </aside>
+
+      <!-- main column -->
+      <section>
+        <!-- STEAM -->
+        <div class="card steam">
+          <div class="steam-head">
+            <div class="steam-emblem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3.6M12 17.4V21M3 12h3.6M17.4 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/></svg>
+            </div>
+            <div>
+              <div class="st">Intégration Steam</div>
+              <div class="ss">Importe ta bibliothèque pour bâtir tes playlists.</div>
+              <div class="placeholder-note">◦ emblème générique — remplacer par le logo Steam officiel</div>
+            </div>
+          </div>
+
+          <!-- disconnected -->
+          <div class="steam-disc" id="steamDisc">
+            <p>Connecte ton compte Steam pour importer automatiquement tes jeux et les glisser dans tes gauntlets.</p>
+            <button class="btn-steam" onclick="connectSteam()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3.6M12 17.4V21M3 12h3.6M17.4 12H21"/></svg>
+              Connecter mon compte Steam
+            </button>
+          </div>
+
+          <!-- connected -->
+          <div class="steam-conn" id="steamConn">
+            <div class="conn-user">
+              <div class="cav"></div>
+              <div style="flex:1">
+                <div class="cu-n">NOVAX_steam</div>
+                <div class="cu-s">SteamID · 7656119••••• · 142 jeux</div>
+              </div>
+              <span class="chip live"><span class="dot"></span>Connecté</span>
+              <button class="btn btn-ghost btn-sm" onclick="disconnectSteam()">Déconnecter</button>
+            </div>
+
+            <div class="lib-head">
+              <span class="t">Bibliothèque importée</span>
+              <span class="chip"><span class="dot"></span>12 jeux compatibles</span>
+            </div>
+            <div class="steam-lib">
+              <div class="cover"><div class="cv-art cv-4"></div><div class="cv-grain"></div><div class="cv-label"><div class="cv-name">STRIKE FURY</div></div></div>
+              <div class="cover"><div class="cv-art cv-6"></div><div class="cv-grain"></div><div class="cv-label"><div class="cv-name">STACK ATTACK</div></div></div>
+              <div class="cover"><div class="cv-art cv-2"></div><div class="cv-grain"></div><div class="cv-label"><div class="cv-name">BOOST LEAGUE</div></div></div>
+              <div class="cover"><div class="cv-art cv-3"></div><div class="cv-grain"></div><div class="cv-label"><div class="cv-name">TAC OPS</div></div></div>
+              <div class="cover"><div class="cv-art cv-5"></div><div class="cv-grain"></div><div class="cv-label"><div class="cv-name">VELOCITY GP</div></div></div>
+              <div class="cover"><div class="cv-art cv-12"></div><div class="cv-grain"></div><div class="cv-label"><div class="cv-name">RAGE ARENA</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- recent runs -->
+        <div class="sect-t">Runs récents</div>
+        <div class="rr"><span class="rth"><span class="cv-art cv-4"></span></span><span class="rn">FIGHTERS ROYALE<small>30 mai · en cours · jeu 4/10</small></span><span class="rt accent">21:14.3</span><span class="rs chip live"><span class="dot"></span>Live</span></div>
+        <div class="rr"><span class="rth"><span class="cv-art cv-2"></span></span><span class="rn">SPORTS BLITZ<small>24 mai · terminé · rang #3</small></span><span class="rt">16:33.2</span><span class="rs accent-v">🥉 Top 3</span></div>
+        <div class="rr"><span class="rth"><span class="cv-art cv-5"></span></span><span class="rn">RETRO GAUNTLET<small>18 mai · terminé · rang #12</small></span><span class="rt">24:08.9</span><span class="rs muted">Terminé</span></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo logo-sm"><span class="g">G</span>AUNTLET</span>
+    <span>© 2026 · Une playlist. Dix jeux. Un seul run.</span>
+  </div>
+</footer>
+
+<script>
+function connectSteam(){
+  document.getElementById('steamDisc').classList.add('hide');
+  document.getElementById('steamConn').classList.add('show');
+}
+function disconnectSteam(){
+  document.getElementById('steamDisc').classList.remove('hide');
+  document.getElementById('steamConn').classList.remove('show');
+}
+</script>
+</body>
+</html>

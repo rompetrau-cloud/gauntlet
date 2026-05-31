@@ -1,0 +1,79 @@
+/* ============================================================
+   GAUNTLET — abstract game-cover art (pure CSS, no box art)
+   Each .cv-N paints a distinct geometric scene as .cv-art
+   ============================================================ */
+
+.cv-art{ background:#0c0f11; }
+.cv-art::before, .cv-art::after{ content:""; position:absolute; inset:0; }
+
+/* 1 — TEKKEN (ember) */
+.cv-1{ background:radial-gradient(120% 90% at 30% 110%, #ff7a18, #b3160c 45%, #1a0604 100%); }
+.cv-1::before{ background:conic-gradient(from 210deg at 70% 30%, transparent 0 40%, rgba(255,200,120,.35) 50%, transparent 60%); }
+.cv-1::after{ background:linear-gradient(115deg, transparent 55%, rgba(0,0,0,.5)); }
+
+/* 2 — ROCKET (boost) */
+.cv-2{ background:linear-gradient(160deg, #0a2a6b, #061233 70%); }
+.cv-2::before{ background:radial-gradient(closest-side at 50% 78%, #38bdf8 0, transparent 70%), radial-gradient(closest-side at 50% 78%, #ff8a3d 0, transparent 40%); }
+.cv-2::after{ background:repeating-linear-gradient(90deg, transparent 0 22px, rgba(56,189,248,.12) 22px 23px); }
+
+/* 3 — VALOR (tac) */
+.cv-3{ background:linear-gradient(150deg,#16282b,#0a1416); }
+.cv-3::before{ background:conic-gradient(from 0deg at 50% 50%, #ff4655 0 25%, transparent 0 50%, #2af8e0 0 75%, transparent 0); opacity:.5; clip-path:polygon(50% 8%,92% 50%,50% 92%,8% 50%); }
+.cv-3::after{ background:linear-gradient(0deg, rgba(0,0,0,.55), transparent 60%); }
+
+/* 4 — STRIKE (combo) */
+.cv-4{ background:radial-gradient(120% 100% at 50% 0%, #ffd24d, #ff6a00 45%, #2a0d00 100%); }
+.cv-4::before{ background:repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,255,255,.10) 0 6deg, transparent 6deg 16deg); }
+.cv-4::after{ background:linear-gradient(0deg, rgba(0,0,0,.5), transparent 55%); }
+
+/* 5 — TRACK (velocity) */
+.cv-5{ background:linear-gradient(170deg,#062b1c,#03120c); }
+.cv-5::before{ background:repeating-linear-gradient(115deg, transparent 0 16px, rgba(67,245,154,.18) 16px 19px); }
+.cv-5::after{ background:radial-gradient(closest-side at 30% 30%, rgba(67,245,154,.5), transparent 60%); }
+
+/* 6 — STACK (blocks) */
+.cv-6{ background:#0a0e1a; }
+.cv-6::before{
+  background:
+    linear-gradient(#22d3ee 0 0) 14% 80%/16% 16% no-repeat,
+    linear-gradient(#a855f7 0 0) 30% 80%/16% 16% no-repeat,
+    linear-gradient(#f43f5e 0 0) 46% 80%/16% 16% no-repeat,
+    linear-gradient(#facc15 0 0) 30% 62%/16% 16% no-repeat,
+    linear-gradient(#22d3ee 0 0) 46% 62%/16% 16% no-repeat,
+    linear-gradient(#34d399 0 0) 62% 80%/16% 16% no-repeat;
+}
+.cv-6::after{ background:linear-gradient(0deg, rgba(0,0,0,.5), transparent 50%); }
+
+/* 7 — OPS (smoke) */
+.cv-7{ background:linear-gradient(160deg,#2a2118,#0d0a06); }
+.cv-7::before{ background:radial-gradient(closest-side at 65% 40%, rgba(255,170,80,.5), transparent 65%); }
+.cv-7::after{ background:repeating-linear-gradient(0deg, transparent 0 6px, rgba(0,0,0,.25) 6px 7px); }
+
+/* 8 — PULSE (overload) */
+.cv-8{ background:radial-gradient(120% 90% at 50% 50%, #ff8a3d, #d4380d 50%, #2a0a02 100%); }
+.cv-8::before{ background:conic-gradient(from 90deg at 50% 50%, transparent, rgba(255,255,255,.25), transparent 40%); }
+.cv-8::after{ background:linear-gradient(0deg, rgba(0,0,0,.5), transparent 55%); }
+
+/* 9 — BRAWL (arena) */
+.cv-9{ background:linear-gradient(160deg,#3b1063,#160428); }
+.cv-9::before{ background:radial-gradient(closest-side at 50% 60%, rgba(210,77,255,.55), transparent 60%); }
+.cv-9::after{ background:repeating-conic-gradient(from 0deg at 50% 60%, rgba(255,255,255,.08) 0 10deg, transparent 10deg 24deg); }
+
+/* 10 — PITCH (turf) */
+.cv-10{ background:linear-gradient(170deg,#0b3a1f,#05160c); }
+.cv-10::before{ background:repeating-linear-gradient(90deg, transparent 0 26px, rgba(255,255,255,.05) 26px 52px); }
+.cv-10::after{ background:radial-gradient(closest-side at 50% 38%, rgba(255,255,255,.12), transparent 60%); }
+
+/* 11 — KOMBAT (gold) */
+.cv-11{ background:linear-gradient(160deg,#1a1408,#070501); }
+.cv-11::before{ background:conic-gradient(from 220deg at 50% 45%, #ffd24d 0 30deg, transparent 30deg 60deg, #b8860b 60deg 90deg, transparent 90deg); opacity:.6; }
+.cv-11::after{ background:linear-gradient(0deg, rgba(0,0,0,.55), transparent 55%); }
+
+/* 12 — SMASH (clash) */
+.cv-12{ background:radial-gradient(120% 90% at 50% 30%, #ff4655, #7a0c16 50%, #1c0306 100%); }
+.cv-12::before{ background:conic-gradient(from 0deg at 50% 45%, rgba(255,255,255,.18) 0 8deg, transparent 8deg 22deg); }
+.cv-12::after{ background:linear-gradient(0deg, rgba(0,0,0,.5), transparent 55%); }
+
+/* generic shimmer for active covers */
+.cover.glow{ box-shadow:var(--glow-cyan); border-color:transparent; }
+.cover.glow-v{ box-shadow:var(--glow-violet); border-color:transparent; }

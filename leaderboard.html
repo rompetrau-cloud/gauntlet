@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUNTLET — Leaderboard</title>
+<link rel="stylesheet" href="assets/gauntlet.css">
+<link rel="stylesheet" href="assets/covers.css">
+<style>
+.lb-sel{ display:flex; align-items:center; gap:10px; margin-bottom:30px; flex-wrap:wrap; }
+.lb-pill{ display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:999px; background:var(--panel); border:1px solid var(--line-2); font-family:var(--ff-disp); font-weight:600; font-size:14px; color:var(--ink-3); transition:.16s; cursor:pointer; }
+.lb-pill:hover{ color:var(--ink); border-color:var(--ink-3); }
+.lb-pill.on{ background:rgba(42,248,224,.08); border-color:rgba(42,248,224,.4); color:var(--cyan); }
+.lb-pill .th{ width:22px; aspect-ratio:3/4; border-radius:4px; overflow:hidden; position:relative; }
+.lb-pill .th .cv-art{ position:absolute; inset:0; }
+
+/* podium */
+.podium{ display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:18px; align-items:end; margin-bottom:18px; }
+.pod{ position:relative; border-radius:var(--r-lg); border:1px solid var(--line); background:linear-gradient(180deg,var(--panel),var(--bg-2)); padding:24px 20px 22px; text-align:center; }
+.pod .crown{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); font-size:26px; }
+.pod .pav{ width:72px; height:72px; border-radius:50%; margin:6px auto 0; border:2px solid var(--line-2); }
+.pod .rank{ position:absolute; top:14px; left:16px; font-family:var(--ff-disp); font-weight:800; font-size:26px; color:var(--ink-4); }
+.pod .nm{ font-family:var(--ff-disp); font-weight:700; font-size:19px; margin-top:14px; }
+.pod .tm{ font-family:var(--ff-mono); font-weight:700; font-size:22px; margin-top:8px; }
+.pod .dt{ font-family:var(--ff-mono); font-size:11px; color:var(--ink-3); margin-top:6px; letter-spacing:.08em; }
+.pod .base{ font-family:var(--ff-logo); font-size:34px; margin-top:14px; color:var(--ink-4); }
+.pod.p1{ padding-top:36px; border-color:transparent; box-shadow:var(--glow-cyan); background:linear-gradient(180deg, rgba(42,248,224,.08), var(--bg-2)); }
+.pod.p1 .pav{ width:88px; height:88px; border-color:var(--cyan); box-shadow:0 0 22px rgba(42,248,224,.4); }
+.pod.p1 .rank{ color:var(--cyan); } .pod.p1 .tm{ color:var(--cyan); }
+.pod.p1 .base{ color:var(--cyan); }
+.pod.p2 .rank{ color:#d6e2e6; } .pod.p2 .base{ color:#9fb0b6; }
+.pod.p3 .rank{ color:var(--amber); } .pod.p3 .base{ color:var(--amber); }
+
+/* table */
+.lbtable{ border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); }
+.lbth{ display:grid; grid-template-columns:70px 1fr 150px 150px 110px; gap:14px; padding:14px 24px; background:var(--panel); border-bottom:1px solid var(--line); font-family:var(--ff-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
+.lbth .r{ text-align:right; }
+.lbtr{ display:grid; grid-template-columns:70px 1fr 150px 150px 110px; gap:14px; align-items:center; padding:15px 24px; border-bottom:1px solid var(--line); background:var(--bg-2); transition:.14s; }
+.lbtr:last-child{ border-bottom:none; }
+.lbtr:hover{ background:var(--panel); }
+.lbtr .rk{ font-family:var(--ff-disp); font-weight:700; font-size:17px; color:var(--ink-3); }
+.lbtr .pl{ display:flex; align-items:center; gap:12px; }
+.lbtr .pl .av{ width:34px; height:34px; border-radius:50%; flex:none; }
+.lbtr .pl .nm{ font-weight:700; font-size:15px; }
+.lbtr .pl .tag{ font-family:var(--ff-mono); font-size:10px; color:var(--ink-3); letter-spacing:.1em; }
+.lbtr .tm{ font-family:var(--ff-mono); font-weight:700; font-size:16px; text-align:right; }
+.lbtr .gap{ font-family:var(--ff-mono); font-size:13px; color:var(--ink-3); text-align:right; }
+.lbtr .dt{ font-family:var(--ff-mono); font-size:12px; color:var(--ink-3); text-align:right; }
+.lbtr.me{ background:linear-gradient(90deg, rgba(177,77,255,.1), transparent); border-left:3px solid var(--violet); }
+.lbtr.me .nm{ color:var(--violet-2); }
+.lbtr.t1 .rk{ color:var(--cyan); } .lbtr.t2 .rk{ color:#d6e2e6; } .lbtr.t3 .rk{ color:var(--amber); }
+
+@media(max-width:760px){ .podium{ grid-template-columns:1fr; } .lbth .h-gap,.lbtr .gap{ display:none; } .lbth,.lbtr{ grid-template-columns:50px 1fr 120px 90px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="logo"><span class="g">G</span>AUNTLET</a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="dashboard.html" class="nav-link">Mes playlists</a>
+    <a href="create.html" class="nav-link">Créer</a>
+    <a href="leaderboard.html" class="nav-link active">Leaderboard</a>
+    <a href="profile.html" class="nav-link">Profil</a>
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <a href="run.html" class="btn btn-primary btn-sm">Tenter le run</a>
+    <a href="profile.html" class="avatar-chip"><span class="av"></span><span class="nm">NOVAX</span></a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Classement mondial</span>
+        <h1 class="page-title">Leaderboard</h1>
+        <p class="page-sub">Meilleurs temps complets · 1 942 runs enregistrés · mise à jour en direct</p>
+      </div>
+      <span class="chip live"><span class="dot"></span>Saison 02</span>
+    </div>
+
+    <div class="lb-sel">
+      <span class="lb-pill on"><span class="th"><span class="cv-art cv-4"></span></span>FIGHTERS ROYALE</span>
+      <span class="lb-pill"><span class="th"><span class="cv-art cv-5"></span></span>RETRO GAUNTLET</span>
+      <span class="lb-pill"><span class="th"><span class="cv-art cv-2"></span></span>SPORTS BLITZ</span>
+      <span class="lb-pill"><span class="th"><span class="cv-art cv-11"></span></span>KOMBAT CIRCUIT</span>
+    </div>
+
+    <!-- podium -->
+    <div class="podium">
+      <div class="pod p2">
+        <div class="rank">2</div>
+        <div class="pav" style="background:conic-gradient(from 60deg,#b14dff,#3b1063)"></div>
+        <div class="nm">vyper.gg</div>
+        <div class="tm tnum">19:08.1</div>
+        <div class="dt">22 MAI</div>
+        <div class="base">II</div>
+      </div>
+      <div class="pod p1">
+        <div class="crown">👑</div>
+        <div class="rank">1</div>
+        <div class="pav" style="background:conic-gradient(from 120deg,#2af8e0,#0a4b46)"></div>
+        <div class="nm">KOJIMA_X</div>
+        <div class="tm tnum">18:42.6</div>
+        <div class="dt">14 MAI · RECORD</div>
+        <div class="base">I</div>
+      </div>
+      <div class="pod p3">
+        <div class="rank">3</div>
+        <div class="pav" style="background:conic-gradient(from 200deg,#ffc24d,#7a4a00)"></div>
+        <div class="nm">Mireille</div>
+        <div class="tm tnum">19:55.0</div>
+        <div class="dt">09 MAI</div>
+        <div class="base">III</div>
+      </div>
+    </div>
+
+    <!-- table -->
+    <div class="lbtable">
+      <div class="lbth">
+        <span>Rang</span><span>Runner</span><span class="r">Temps</span><span class="r h-gap">Écart</span><span class="r">Date</span>
+      </div>
+      <div class="lbtr t1"><span class="rk">01</span><span class="pl"><span class="av" style="background:conic-gradient(from 120deg,#2af8e0,#0a4b46)"></span><span><div class="nm">KOJIMA_X</div><div class="tag">JP · 312 runs</div></span></span><span class="tm accent">18:42.6</span><span class="gap">—</span><span class="dt">14 mai</span></div>
+      <div class="lbtr t2"><span class="rk">02</span><span class="pl"><span class="av" style="background:conic-gradient(from 60deg,#b14dff,#3b1063)"></span><span><div class="nm">vyper.gg</div><div class="tag">FR · 198 runs</div></span></span><span class="tm">19:08.1</span><span class="gap">+25.5</span><span class="dt">22 mai</span></div>
+      <div class="lbtr t3"><span class="rk">03</span><span class="pl"><span class="av" style="background:conic-gradient(from 200deg,#ffc24d,#7a4a00)"></span><span><div class="nm">Mireille</div><div class="tag">BE · 144 runs</div></span></span><span class="tm">19:55.0</span><span class="gap">+1:12.4</span><span class="dt">09 mai</span></div>
+      <div class="lbtr"><span class="rk">04</span><span class="pl"><span class="av" style="background:conic-gradient(from 30deg,#ff3fb0,#5a0a3a)"></span><span><div class="nm">darkhog</div><div class="tag">DE · 87 runs</div></span></span><span class="tm">20:31.7</span><span class="gap">+1:49.1</span><span class="dt">28 mai</span></div>
+      <div class="lbtr me"><span class="rk">05</span><span class="pl"><span class="av" style="background:conic-gradient(from 300deg,#38bdf8,#06294a)"></span><span><div class="nm">NOVAX · toi</div><div class="tag">FR · 41 runs</div></span></span><span class="tm">21:14.3</span><span class="gap">+2:31.7</span><span class="dt">30 mai</span></div>
+      <div class="lbtr"><span class="rk">06</span><span class="pl"><span class="av" style="background:conic-gradient(from 10deg,#34d399,#064e3b)"></span><span><div class="nm">spd_runner</div><div class="tag">US · 63 runs</div></span></span><span class="tm">21:48.0</span><span class="gap">+3:05.4</span><span class="dt">19 mai</span></div>
+      <div class="lbtr"><span class="rk">07</span><span class="pl"><span class="av" style="background:conic-gradient(from 150deg,#f43f5e,#4c0519)"></span><span><div class="nm">Lina_K</div><div class="tag">ES · 29 runs</div></span></span><span class="tm">22:03.9</span><span class="gap">+3:21.3</span><span class="dt">25 mai</span></div>
+      <div class="lbtr"><span class="rk">08</span><span class="pl"><span class="av" style="background:conic-gradient(from 220deg,#a855f7,#2e1065)"></span><span><div class="nm">no_scope</div><div class="tag">UK · 52 runs</div></span></span><span class="tm">22:47.0</span><span class="gap">+4:04.4</span><span class="dt">12 mai</span></div>
+      <div class="lbtr"><span class="rk">09</span><span class="pl"><span class="av" style="background:conic-gradient(from 80deg,#facc15,#713f12)"></span><span><div class="nm">tora.exe</div><div class="tag">JP · 18 runs</div></span></span><span class="tm">23:19.5</span><span class="gap">+4:36.9</span><span class="dt">07 mai</span></div>
+      <div class="lbtr"><span class="rk">10</span><span class="pl"><span class="av" style="background:conic-gradient(from 260deg,#22d3ee,#083344)"></span><span><div class="nm">bytewolf</div><div class="tag">PL · 33 runs</div></span></span><span class="tm">23:58.2</span><span class="gap">+5:15.6</span><span class="dt">02 mai</span></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo logo-sm"><span class="g">G</span>AUNTLET</span>
+    <span>© 2026 · Une playlist. Dix jeux. Un seul run.</span>
+  </div>
+</footer>
+
+</body>
+</html>

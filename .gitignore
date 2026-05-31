@@ -1,0 +1,9 @@
+# Fichiers système / éditeur
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Sécurité : jamais de secrets dans ce repo public
+.env
+.env.*

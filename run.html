@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUNTLET — Run en cours</title>
+<link rel="stylesheet" href="assets/gauntlet.css">
+<link rel="stylesheet" href="assets/covers.css">
+<style>
+.run-top{ display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 0 26px; flex-wrap:wrap; }
+.run-top .pl-name{ font-family:var(--ff-disp); font-weight:700; font-size:22px; letter-spacing:-.01em; }
+.run-top .pl-name span{ display:block; font-family:var(--ff-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); font-weight:500; margin-bottom:4px; }
+.chrono{ display:flex; flex-direction:column; align-items:center; }
+.chrono .big{ font-family:var(--ff-mono); font-weight:700; font-size:52px; letter-spacing:.02em; line-height:1; color:var(--ink); }
+.chrono.running .big{ color:var(--cyan); text-shadow:0 0 26px rgba(42,248,224,.35); }
+.chrono .lab{ font-family:var(--ff-mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3); margin-top:7px; }
+.chrono-ctrl{ display:flex; gap:10px; }
+
+.run-grid{ display:grid; grid-template-columns:320px 1fr; gap:28px; align-items:start; }
+@media(max-width:920px){ .run-grid{ grid-template-columns:1fr; } }
+
+/* ladder */
+.ladx{ padding:18px; }
+.ladx .lh{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.ladx .lh .t{ font-family:var(--ff-disp); font-weight:700; font-size:15px; }
+.lad{ display:flex; flex-direction:column-reverse; gap:6px; position:relative; }
+.lr{ display:flex; align-items:center; gap:12px; padding:11px 13px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); transition:.25s; }
+.lr .lrk{ font-family:var(--ff-mono); font-size:11px; color:var(--ink-3); width:20px; }
+.lr .lrn{ font-family:var(--ff-disp); font-weight:600; font-size:13.5px; flex:1; }
+.lr .lic{ width:18px; height:18px; border-radius:50%; display:grid; place-items:center; flex:none; }
+.lr .lic svg{ width:11px; height:11px; }
+.lr.done{ opacity:.62; }
+.lr.done .lic{ background:rgba(42,248,224,.14); color:var(--cyan); }
+.lr.done .lrn{ color:var(--ink-2); }
+.lr.todo .lic{ background:var(--panel-3); color:var(--ink-4); border:1px solid var(--line-2); }
+.lr.cur{ border-color:transparent; background:rgba(42,248,224,.09); box-shadow:var(--glow-cyan); padding:14px 13px; }
+.lr.cur .lrn{ color:var(--cyan); font-weight:700; }
+.lr.cur .lic{ background:var(--cyan); color:#04201d; box-shadow:0 0 12px var(--cyan); }
+.lr.cur .lrk{ color:var(--cyan); }
+
+/* spotlight */
+.spot{ position:relative; border-radius:var(--r-xl); border:1px solid var(--line); overflow:hidden; background:linear-gradient(180deg,var(--panel),var(--bg-2)); }
+.spot-inner{ display:grid; grid-template-columns:260px 1fr; gap:30px; padding:30px; align-items:center; }
+@media(max-width:560px){ .spot-inner{ grid-template-columns:1fr; } }
+.spot .jaq{ position:relative; border-radius:16px; overflow:hidden; aspect-ratio:3/4; border:1px solid var(--line-2); box-shadow:0 30px 60px -34px rgba(0,0,0,.9), var(--glow-cyan); }
+.spot .jaq .cv-art{ position:absolute; inset:0; }
+.spot .info .now{ font-family:var(--ff-mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); }
+.spot .info h2{ font-family:var(--ff-disp); font-weight:700; font-size:clamp(30px,4vw,46px); letter-spacing:-.025em; margin:10px 0 4px; line-height:1; }
+.spot .info .genre{ font-family:var(--ff-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); }
+.spot .info .obj{ display:flex; align-items:center; gap:10px; margin-top:20px; color:var(--ink-2); font-size:15px; }
+.spot .info .obj svg{ width:18px; height:18px; color:var(--cyan); flex:none; }
+.spot .info .beat{ display:flex; gap:24px; margin-top:22px; }
+.spot .info .beat .b span{ display:block; font-family:var(--ff-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); }
+.spot .info .beat .b b{ font-family:var(--ff-disp); font-weight:700; font-size:18px; }
+
+/* action buttons */
+.acts{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+.act{ display:flex; align-items:center; justify-content:center; gap:12px; padding:22px; border-radius:var(--r-lg); font-family:var(--ff-disp); font-weight:700; font-size:20px; transition:.16s; border:1px solid transparent; }
+.act svg{ width:24px; height:24px; }
+.act-win{ background:var(--cyan); color:#04201d; box-shadow:0 0 0 1px rgba(42,248,224,.4), 0 14px 36px -16px rgba(42,248,224,.9); }
+.act-win:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+.act-lose{ background:rgba(255,84,112,.1); color:var(--danger); border-color:rgba(255,84,112,.4); }
+.act-lose:hover{ background:rgba(255,84,112,.16); transform:translateY(-2px); }
+.act small{ display:block; font-family:var(--ff-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; opacity:.8; margin-top:3px; }
+
+/* floating indicator */
+.flyer{ position:fixed; left:50%; top:42%; transform:translate(-50%,-50%); font-family:var(--ff-disp); font-weight:800; font-size:120px; pointer-events:none; opacity:0; z-index:90; }
+.flyer.up{ color:var(--cyan); text-shadow:0 0 50px rgba(42,248,224,.6); animation:fly 1s ease-out; }
+.flyer.down{ color:var(--danger); text-shadow:0 0 50px rgba(255,84,112,.6); animation:fly 1s ease-out; }
+@keyframes fly{ 0%{ opacity:0; transform:translate(-50%,-30%) scale(.6); } 25%{ opacity:1; transform:translate(-50%,-50%) scale(1); } 100%{ opacity:0; transform:translate(-50%,-65%) scale(1.1); } }
+
+.log{ margin-top:18px; display:flex; flex-direction:column; gap:6px; }
+.log .le{ display:flex; align-items:center; gap:10px; font-family:var(--ff-mono); font-size:12px; color:var(--ink-3); }
+.log .le b{ color:var(--ink-2); }
+.log .le.win .tg{ color:var(--cyan); } .log .le.lose .tg{ color:var(--danger); }
+.log .le .tg{ width:54px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="logo"><span class="g">G</span>AUNTLET</a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="dashboard.html" class="nav-link">Mes playlists</a>
+    <a href="create.html" class="nav-link">Créer</a>
+    <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+    <a href="profile.html" class="nav-link">Profil</a>
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <a href="dashboard.html" class="btn btn-ghost btn-sm">Quitter le run</a>
+    <a href="profile.html" class="avatar-chip"><span class="av"></span><span class="nm">NOVAX</span></a>
+  </div>
+</nav>
+
+<main class="page" style="padding-top:0;">
+  <div class="wrap">
+    <div class="run-top">
+      <div class="pl-name"><span>Run en cours</span>FIGHTERS ROYALE</div>
+      <div class="chrono running" id="chrono">
+        <div class="big tnum" id="time">07:41.3</div>
+        <div class="lab">Temps total</div>
+      </div>
+      <div class="chrono-ctrl">
+        <button class="btn btn-ghost btn-sm" id="pauseBtn" onclick="togglePause()">⏸ Pause</button>
+        <a href="leaderboard.html" class="btn btn-ghost btn-sm">🏆 Classement</a>
+      </div>
+    </div>
+
+    <div class="run-grid">
+      <!-- ladder -->
+      <aside class="card ladx">
+        <div class="lh"><span class="t">L'échelle</span><span class="chip live"><span class="dot"></span><span id="posLab">4 / 10</span></span></div>
+        <div class="lad" id="lad"></div>
+      </aside>
+
+      <!-- spotlight -->
+      <section>
+        <div class="spot">
+          <div class="spot-inner">
+            <div class="jaq" id="jaq"><div class="cv-art cv-4"></div><div class="cv-grain"></div></div>
+            <div class="info">
+              <div class="now">▶ Jeu actuel · <span id="curIdx">04</span> / 10</div>
+              <h2 id="curName">STRIKE FURY</h2>
+              <div class="genre" id="curGenre">Fighting · 1v1</div>
+              <div class="obj">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+                Gagne <b style="color:var(--ink)">&nbsp;une partie&nbsp;</b> pour valider et monter d'un cran.
+              </div>
+              <div class="beat">
+                <div class="b"><span>Record à battre</span><b class="accent tnum">18:42.6</b></div>
+                <div class="b"><span>Ton meilleur</span><b class="tnum">21:14.3</b></div>
+                <div class="b"><span>Défaites</span><b class="tnum" id="losses">2</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acts">
+          <button class="act act-win" onclick="win()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            <span>Victoire<small>Monte d'un cran</small></span>
+          </button>
+          <button class="act act-lose" onclick="lose()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <span>Défaite<small>Redescend d'un cran</small></span>
+          </button>
+        </div>
+
+        <div class="log" id="log">
+          <div class="le win"><span class="tg">▲ 07:12</span> Validé <b>BOOST LEAGUE</b> — montée au jeu 4</div>
+          <div class="le lose"><span class="tg">▼ 05:48</span> Défaite sur <b>STRIKE FURY</b> — retour au jeu 3</div>
+          <div class="le win"><span class="tg">▲ 04:30</span> Validé <b>TURBO PITCH</b> — montée au jeu 3</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="flyer" id="flyer"></div>
+
+<script>
+const GAMES = [
+  {n:'STACK ATTACK', g:'Puzzle · score', cv:'cv-6'},
+  {n:'TURBO PITCH', g:'Sport · 1v1', cv:'cv-10'},
+  {n:'BOOST LEAGUE', g:'Sport-arène · 3v3', cv:'cv-2'},
+  {n:'STRIKE FURY', g:'Fighting · 1v1', cv:'cv-4'},
+  {n:'TAC OPS', g:'Tactique FPS · 5v5', cv:'cv-3'},
+  {n:'VELOCITY GP', g:'Course · 8 joueurs', cv:'cv-5'},
+  {n:'RAGE ARENA', g:'Fighting · 1v1', cv:'cv-12'},
+  {n:'KOMBAT KINGS', g:'Fighting · 1v1', cv:'cv-11'},
+  {n:'PULSE OVERLOAD', g:'Bullet hell · score', cv:'cv-8'},
+  {n:'KROSS FIGHT', g:'Versus · 1v1', cv:'cv-1'},
+];
+let cur = 3, losses = 2;
+
+function renderLadder(){
+  const lad=document.getElementById('lad'); lad.innerHTML='';
+  GAMES.forEach((x,i)=>{
+    const st = i<cur?'done':(i===cur?'cur':'todo');
+    const ic = st==='done'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>'
+      : (st==='cur'?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>':'');
+    const r=document.createElement('div'); r.className='lr '+st;
+    r.innerHTML=`<span class="lrk">${String(i+1).padStart(2,'0')}</span><span class="lrn">${x.n}</span><span class="lic">${ic}</span>`;
+    lad.appendChild(r);
+  });
+}
+function renderSpot(){
+  const x=GAMES[cur];
+  document.getElementById('jaq').innerHTML=`<div class="cv-art ${x.cv}"></div><div class="cv-grain"></div>`;
+  document.getElementById('curName').textContent=x.n;
+  document.getElementById('curGenre').textContent=x.g;
+  document.getElementById('curIdx').textContent=String(cur+1).padStart(2,'0');
+  document.getElementById('posLab').textContent=(cur+1)+' / 10';
+  document.getElementById('losses').textContent=losses;
+}
+function fly(dir){
+  const f=document.getElementById('flyer');
+  f.className='flyer '+(dir>0?'up':'down');
+  f.textContent=dir>0?'▲':'▼';
+  void f.offsetWidth;
+  f.className='flyer '+(dir>0?'up':'down');
+}
+function pushLog(kind, txt){
+  const log=document.getElementById('log');
+  const e=document.createElement('div'); e.className='le '+kind;
+  const tg=(kind==='win'?'▲ ':'▼ ')+fmt(t);
+  e.innerHTML=`<span class="tg">${tg}</span>${txt}`;
+  log.prepend(e);
+  while(log.children.length>5) log.removeChild(log.lastChild);
+}
+function win(){
+  if(cur>=GAMES.length-1){ // finished
+    fly(1); pushLog('win','🏆 Run terminé — playlist validée !');
+    paused=true; document.getElementById('chrono').classList.remove('running');
+    return;
+  }
+  const from=GAMES[cur].n; cur++; fly(1);
+  pushLog('win', `Validé <b>${from}</b> — montée au jeu ${cur+1}`);
+  renderLadder(); renderSpot();
+}
+function lose(){
+  losses++;
+  if(cur>0){ const from=GAMES[cur].n; cur--; fly(-1); pushLog('lose', `Défaite sur <b>${from}</b> — retour au jeu ${cur+1}`); }
+  else { fly(-1); pushLog('lose', `Défaite sur <b>${GAMES[cur].n}</b> — toujours au jeu 1`); }
+  renderLadder(); renderSpot();
+}
+
+/* timer */
+let t = 461.3; // seconds
+let paused=false;
+function fmt(s){ const m=Math.floor(s/60), sec=Math.floor(s%60), d=Math.floor((s*10)%10); return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+'.'+d; }
+setInterval(()=>{ if(!paused){ t+=0.1; document.getElementById('time').textContent=fmt(t); } },100);
+function togglePause(){
+  paused=!paused;
+  document.getElementById('chrono').classList.toggle('running', !paused);
+  document.getElementById('pauseBtn').textContent = paused? '▶ Reprendre' : '⏸ Pause';
+}
+
+renderLadder(); renderSpot();
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUNTLET — Une playlist. Dix jeux. Un seul run.</title>
+<link rel="stylesheet" href="assets/gauntlet.css">
+<link rel="stylesheet" href="assets/covers.css">
+<style>
+/* ---------- hero shared ---------- */
+.hero{ position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+.hero-toggle{
+  position:absolute; top:22px; right:32px; z-index:20;
+  display:flex; gap:4px; padding:4px; border-radius:999px;
+  background:var(--panel); border:1px solid var(--line-2);
+}
+.hero-toggle button{
+  font-family:var(--ff-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  padding:8px 14px; border-radius:999px; color:var(--ink-3); transition:.16s;
+}
+.hero-toggle button.on{ background:var(--cyan); color:#04201d; }
+.hero-variant{ display:none; }
+.hero-variant.show{ display:block; }
+
+/* ---------- HERO A : monumental ---------- */
+.heroA{ text-align:center; padding:96px 32px 84px; position:relative; }
+.heroA .rungs{ position:absolute; inset:0; z-index:0; display:flex; flex-direction:column; justify-content:center; gap:18px; opacity:.5; -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent); mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent); }
+.heroA .rungs i{ height:1px; background:linear-gradient(90deg,transparent,var(--line-2),transparent); }
+.heroA .inner{ position:relative; z-index:2; max-width:920px; margin:0 auto; }
+.wordmark{
+  font-family:var(--ff-logo);
+  font-size:clamp(42px, 9vw, 104px); line-height:1;
+  letter-spacing:.01em; margin:18px 0 6px;
+}
+.wordmark .g{ color:var(--cyan); text-shadow:0 0 40px rgba(42,248,224,.55); }
+.heroA .slogan{ font-family:var(--ff-disp); font-weight:700; font-size:clamp(22px,3vw,34px); letter-spacing:-.02em; margin-top:10px; }
+.heroA .slogan b{ color:var(--cyan); }
+.heroA .lede{ color:var(--ink-2); font-size:18px; max-width:560px; margin:18px auto 0; }
+.heroA .cta{ display:flex; gap:14px; justify-content:center; margin-top:34px; flex-wrap:wrap; }
+.heroA .statline{ display:flex; gap:42px; justify-content:center; margin-top:54px; flex-wrap:wrap; }
+.heroA .statline .s b{ font-family:var(--ff-disp); font-weight:700; font-size:28px; }
+.heroA .statline .s span{ display:block; font-family:var(--ff-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); margin-top:4px; }
+
+/* ---------- HERO B : split ---------- */
+.heroB{ display:grid; grid-template-columns:1.05fr .95fr; gap:50px; align-items:center; padding:74px 0 70px; }
+.heroB .copy h1{ font-family:var(--ff-disp); font-weight:700; font-size:clamp(38px,5vw,64px); line-height:1.0; letter-spacing:-.03em; margin:18px 0 0; }
+.heroB .copy h1 .g{ font-family:var(--ff-logo); font-size:.62em; color:var(--cyan); letter-spacing:.01em; display:inline-block; text-shadow:0 0 30px rgba(42,248,224,.5); }
+.heroB .copy .lede{ color:var(--ink-2); font-size:18px; max-width:480px; margin-top:22px; }
+.heroB .copy .cta{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+.heroB .copy .mini{ display:flex; gap:30px; margin-top:34px; }
+.heroB .copy .mini .s b{ font-family:var(--ff-disp); font-weight:700; font-size:22px; }
+.heroB .copy .mini .s span{ display:block; font-family:var(--ff-mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-top:3px; }
+
+/* run-card mock (hero B) */
+.runcard{ position:relative; border-radius:var(--r-xl); padding:20px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); border:1px solid var(--line); box-shadow:0 40px 80px -50px rgba(0,0,0,.9); transform:perspective(1400px) rotateY(-9deg) rotateX(2deg); }
+.runcard .rc-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.runcard .rc-timer{ font-family:var(--ff-mono); font-weight:700; font-size:26px; letter-spacing:.04em; color:var(--cyan); text-shadow:0 0 18px rgba(42,248,224,.4); }
+.ladder{ display:flex; flex-direction:column-reverse; gap:7px; }
+.rung{ display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); }
+.rung .rk{ font-family:var(--ff-mono); font-size:11px; color:var(--ink-3); width:20px; }
+.rung .rn{ font-family:var(--ff-disp); font-weight:600; font-size:14px; flex:1; }
+.rung .ic{ width:8px; height:8px; border-radius:50%; background:var(--ink-4); }
+.rung.done{ opacity:.6; }
+.rung.done .ic{ background:var(--cyan-dim); }
+.rung.done .rn{ color:var(--ink-2); }
+.rung.cur{ border-color:transparent; background:rgba(42,248,224,.08); box-shadow:var(--glow-cyan); }
+.rung.cur .rn{ color:var(--cyan); }
+.rung.cur .ic{ background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
+
+/* ---------- rules section ---------- */
+.section{ padding:84px 0; }
+.section-head{ text-align:center; max-width:680px; margin:0 auto 52px; }
+.section-head h2{ font-family:var(--ff-disp); font-weight:700; font-size:clamp(28px,3.4vw,42px); letter-spacing:-.025em; }
+.section-head p{ color:var(--ink-3); font-size:17px; margin-top:12px; }
+.steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.step{ position:relative; padding:30px 26px 28px; border-radius:var(--r-lg); border:1px solid var(--line); background:linear-gradient(180deg,var(--panel),var(--bg-2)); overflow:hidden; }
+.step .num{ font-family:var(--ff-logo); font-size:13px; color:var(--ink-4); }
+.step .gico{ width:52px; height:52px; border-radius:14px; display:grid; place-items:center; margin:18px 0 18px; border:1px solid var(--line-2); }
+.step .gico svg{ width:26px; height:26px; }
+.step h3{ font-family:var(--ff-disp); font-weight:700; font-size:21px; letter-spacing:-.01em; }
+.step p{ color:var(--ink-2); margin-top:9px; font-size:15px; }
+.step.up .gico{ color:var(--cyan); border-color:rgba(42,248,224,.3); box-shadow:inset 0 0 22px rgba(42,248,224,.08); }
+.step.down .gico{ color:var(--danger); border-color:rgba(255,84,112,.3); box-shadow:inset 0 0 22px rgba(255,84,112,.08); }
+.step.win .gico{ color:var(--violet-2); border-color:rgba(177,77,255,.3); box-shadow:inset 0 0 22px rgba(177,77,255,.08); }
+.step .edge{ position:absolute; left:0; top:0; bottom:0; width:3px; }
+.step.up .edge{ background:var(--cyan); } .step.down .edge{ background:var(--danger); } .step.win .edge{ background:var(--violet); }
+
+/* ---------- leaderboard preview ---------- */
+.lbwrap{ display:grid; grid-template-columns:1fr; gap:0; max-width:860px; margin:0 auto; border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); }
+.lbhead{ display:flex; align-items:center; justify-content:space-between; padding:18px 22px; background:var(--panel); border-bottom:1px solid var(--line); }
+.lbhead .t{ font-family:var(--ff-disp); font-weight:700; font-size:17px; }
+.lbrow{ display:grid; grid-template-columns:54px 1fr 130px 96px; align-items:center; gap:14px; padding:14px 22px; border-bottom:1px solid var(--line); background:var(--bg-2); }
+.lbrow:last-child{ border-bottom:none; }
+.lbrow .rk{ font-family:var(--ff-disp); font-weight:700; font-size:18px; color:var(--ink-3); }
+.lbrow.t1 .rk{ color:var(--cyan); } .lbrow.t2 .rk{ color:#d6e2e6; } .lbrow.t3 .rk{ color:var(--amber); }
+.lbrow.t1{ background:linear-gradient(90deg, rgba(42,248,224,.07), transparent); }
+.lbrow .pl{ display:flex; align-items:center; gap:11px; }
+.lbrow .pl .av{ width:30px; height:30px; border-radius:50%; flex:none; }
+.lbrow .pl .nm{ font-weight:700; font-size:15px; }
+.lbrow .tm{ font-family:var(--ff-mono); font-weight:700; font-size:16px; text-align:right; }
+.lbrow .dt{ font-family:var(--ff-mono); font-size:12px; color:var(--ink-3); text-align:right; }
+.lbcta{ text-align:center; margin-top:30px; }
+
+@media(max-width:920px){
+  .heroB{ grid-template-columns:1fr; } .runcard{ transform:none; }
+  .steps{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <a href="index.html" class="logo"><span class="g">G</span>AUNTLET</a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Accueil</a>
+    <a href="dashboard.html" class="nav-link">Mes playlists</a>
+    <a href="create.html" class="nav-link">Créer</a>
+    <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+    <a href="profile.html" class="nav-link">Profil</a>
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <a href="create.html" class="btn btn-primary btn-sm">Créer ma playlist</a>
+    <a href="profile.html" class="avatar-chip"><span class="av"></span><span class="nm">NOVAX</span></a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-toggle">
+    <button id="ta" class="on" onclick="setHero('A')">Hero A</button>
+    <button id="tb" onclick="setHero('B')">Hero B</button>
+  </div>
+
+  <!-- Variant A -->
+  <div class="hero-variant show" id="heroA">
+    <div class="heroA">
+      <div class="rungs" aria-hidden="true"></div>
+      <div class="inner">
+        <span class="chip live"><span class="dot"></span>Saison 02 · en ligne</span>
+        <div class="wordmark"><span class="g">G</span>AUNTLET</div>
+        <div class="slogan">Une playlist. Dix jeux. <b>Un seul run.</b></div>
+        <p class="lede">Enchaîne dix jeux en speedrun. Gagne pour monter, perds et tu redescends. Le premier à valider toute la playlist remporte la couronne.</p>
+        <div class="cta">
+          <a href="create.html" class="btn btn-primary btn-lg">Créer ma playlist
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="leaderboard.html" class="btn btn-ghost btn-lg">Voir le leaderboard</a>
+        </div>
+        <div class="statline">
+          <div class="s"><b class="tnum">12 480</b><span>Runners actifs</span></div>
+          <div class="s"><b class="tnum accent">3 207</b><span>Playlists créées</span></div>
+          <div class="s"><b class="tnum">18:42.6</b><span>Meilleur run mondial</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variant B -->
+  <div class="hero-variant" id="heroB">
+    <div class="wrap">
+      <div class="heroB">
+        <div class="copy">
+          <span class="eyebrow">Speedrun · défi · arcade</span>
+          <h1>Une playlist.<br>Dix jeux.<br>Un seul run sur <span class="g">GAUNTLET</span></h1>
+          <p class="lede">Monte l'échelle jeu après jeu. Une victoire te propulse, une défaite te fait chuter. Chrono lancé jusqu'au sommet.</p>
+          <div class="cta">
+            <a href="create.html" class="btn btn-primary btn-lg">Créer ma playlist
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="run.html" class="btn btn-ghost btn-lg">Voir un run en direct</a>
+          </div>
+          <div class="mini">
+            <div class="s"><b class="tnum accent">10</b><span>Jeux / run</span></div>
+            <div class="s"><b class="tnum">↑↓</b><span>Monte · descend</span></div>
+            <div class="s"><b class="tnum">18:42</b><span>Record</span></div>
+          </div>
+        </div>
+        <div class="runcard">
+          <div class="rc-top">
+            <span class="chip live"><span class="dot"></span>En run</span>
+            <span class="rc-timer tnum">07:41.3</span>
+          </div>
+          <div class="ladder">
+            <div class="rung done"><span class="rk">01</span><span class="rn">STACK ATTACK</span><span class="ic"></span></div>
+            <div class="rung done"><span class="rk">02</span><span class="rn">TURBO PITCH</span><span class="ic"></span></div>
+            <div class="rung done"><span class="rk">03</span><span class="rn">BOOST LEAGUE</span><span class="ic"></span></div>
+            <div class="rung cur"><span class="rk">04</span><span class="rn">STRIKE FURY</span><span class="ic"></span></div>
+            <div class="rung"><span class="rk">05</span><span class="rn">TAC OPS</span><span class="ic"></span></div>
+            <div class="rung"><span class="rk">06</span><span class="rn">VELOCITY GP</span><span class="ic"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== RULES ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">La règle du jeu</span>
+      <h2>Trois règles. Zéro pitié.</h2>
+      <p>Le principe tient en trois mouvements. C'est simple à comprendre, brutal à terminer.</p>
+    </div>
+    <div class="steps">
+      <div class="step up">
+        <div class="edge"></div>
+        <div class="num">01</div>
+        <div class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+        <h3>Gagne, tu montes</h3>
+        <p>Remporte une partie sur le jeu en cours pour le valider et grimper d'un cran vers le sommet de la playlist.</p>
+      </div>
+      <div class="step down">
+        <div class="edge"></div>
+        <div class="num">02</div>
+        <div class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+        <h3>Perds, tu descends</h3>
+        <p>Une défaite te renvoie au jeu précédent. Le chrono, lui, ne s'arrête jamais. Chaque erreur coûte du temps.</p>
+      </div>
+      <div class="step win">
+        <div class="edge"></div>
+        <div class="num">03</div>
+        <div class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 4h10v4a5 5 0 0 1-10 0V4zM5 4h2M17 4h2M9 14v3M15 14v3M8 21h8"/></svg></div>
+        <h3>Valide tout, tu gagnes</h3>
+        <p>Termine les dix jeux sans rester bloqué. Le meilleur temps total inscrit ton pseudo en haut du classement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEADERBOARD PREVIEW ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Classement live</span>
+      <h2>Le mur des meilleurs temps</h2>
+      <p>Playlist vedette — <b style="color:var(--ink)">FIGHTERS ROYALE</b> · 10 jeux</p>
+    </div>
+    <div class="lbwrap">
+      <div class="lbhead">
+        <span class="t">🏆 Top runs — FIGHTERS ROYALE</span>
+        <span class="chip"><span class="dot"></span>1 942 runs</span>
+      </div>
+      <div class="lbrow t1"><span class="rk">01</span><span class="pl"><span class="av" style="background:conic-gradient(from 120deg,#2af8e0,#0a4b46)"></span><span class="nm">KOJIMA_X</span></span><span class="tm accent">18:42.6</span><span class="dt">14 mai</span></div>
+      <div class="lbrow t2"><span class="rk">02</span><span class="pl"><span class="av" style="background:conic-gradient(from 60deg,#b14dff,#3b1063)"></span><span class="nm">vyper.gg</span></span><span class="tm">19:08.1</span><span class="dt">22 mai</span></div>
+      <div class="lbrow t3"><span class="rk">03</span><span class="pl"><span class="av" style="background:conic-gradient(from 200deg,#ffc24d,#7a4a00)"></span><span class="nm">Mireille</span></span><span class="tm">19:55.0</span><span class="dt">09 mai</span></div>
+      <div class="lbrow"><span class="rk">04</span><span class="pl"><span class="av" style="background:conic-gradient(from 30deg,#ff3fb0,#5a0a3a)"></span><span class="nm">darkhog</span></span><span class="tm">20:31.7</span><span class="dt">28 mai</span></div>
+      <div class="lbrow"><span class="rk">05</span><span class="pl"><span class="av" style="background:conic-gradient(from 300deg,#38bdf8,#06294a)"></span><span class="nm">NOVAX</span></span><span class="tm">21:14.3</span><span class="dt">30 mai</span></div>
+    </div>
+    <div class="lbcta"><a href="leaderboard.html" class="btn btn-ghost">Voir le classement complet</a></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo logo-sm"><span class="g">G</span>AUNTLET</span>
+    <span>© 2026 · Une playlist. Dix jeux. Un seul run.</span>
+  </div>
+</footer>
+
+<script>
+function setHero(v){
+  document.getElementById('heroA').classList.toggle('show', v==='A');
+  document.getElementById('heroB').classList.toggle('show', v==='B');
+  document.getElementById('ta').classList.toggle('on', v==='A');
+  document.getElementById('tb').classList.toggle('on', v==='B');
+  try{ localStorage.setItem('gauntlet_hero', v); }catch(e){}
+}
+// build hero A rungs
+const r=document.querySelector('.heroA .rungs');
+if(r){ for(let i=0;i<7;i++){ r.appendChild(document.createElement('i')); } }
+try{ const s=localStorage.getItem('gauntlet_hero'); if(s) setHero(s); }catch(e){}
+</script>
+</body>
+</html>

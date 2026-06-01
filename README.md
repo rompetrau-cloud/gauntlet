@@ -56,6 +56,21 @@ HTML, pour rester simple à lire.
   journal des événements, pause
 - Création : réorganisation des jeux en drag & drop
 
+## Backend Supabase (en cours de branchement)
+
+Le site passe progressivement de statique à vraie application via **Supabase** (base de données + auth).
+Voir le plan complet dans `../PLAN-MVP.md`.
+
+- `assets/supabase.js` : client Supabase partagé. **Renseigne-y ton `SUPABASE_URL` et ta clé
+  `anon public`** (Supabase → Project Settings → API). La clé anon est publique par design, ce sont
+  les règles **RLS** côté base qui protègent les données. Ne jamais mettre la clé `service_role` ici.
+- `assets/auth-guard.js` : helpers `getSession()` et `requireAuth()` (pas encore appelés, câblage au M1b).
+- `supabase/schema.sql` : le schéma de la base (tables + RLS + jeux de départ), à coller dans le
+  SQL Editor de Supabase.
+
+**Important :** avec Supabase et les modules JavaScript, il faut servir le site via un serveur local
+(**Live Server** dans VS Code, ou `npx serve`). En ouvrant les fichiers en `file://`, ça ne marchera pas.
+
 ## Points à savoir / à finir plus tard
 
 - **Steam** : l'intégration est visuelle uniquement (pas de vraie connexion à l'API
@@ -63,9 +78,10 @@ HTML, pour rester simple à lire.
   pour la prod.
 - **Deux héros** : la landing propose 2 variantes (bouton en haut à droite). À terme,
   choisir laquelle garder et supprimer l'autre.
-- **Pas de backend** : les données (playlists, temps, classements) sont du contenu
-  de démonstration en dur. Comptes, persistance et API viendront avec une vraie
-  app (probablement React + backend) dans un second temps.
+- **Données en dur (en cours de migration)** : playlists, temps et classements affichés sont encore
+  du contenu de démonstration codé dans le HTML. Ils basculent vers Supabase au fil des milestones
+  (comptes + playlists d'abord, run et leaderboard ensuite). Choix de stack : on garde le site
+  statique + Supabase, pas de framework ni de build.
 
 ---
 

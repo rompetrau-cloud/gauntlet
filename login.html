@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUNTLET — Connexion</title>
+<link rel="stylesheet" href="assets/gauntlet.css">
+<style>
+/* ---------- auth layout ---------- */
+.auth{
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:48px 20px;
+  gap:28px;
+}
+.auth-logo{
+  font-family:var(--ff-logo);
+  font-size:clamp(28px,5vw,40px);
+  letter-spacing:.02em; text-align:center; line-height:1;
+}
+.auth-logo .g{ color:var(--cyan); text-shadow:0 0 32px rgba(42,248,224,.55); }
+.auth-sub{ text-align:center; margin-top:-8px; }
+
+.auth-card{ width:100%; max-width:440px; padding:30px 30px 34px; }
+
+/* ---------- segmented toggle (pure CSS) ---------- */
+/* radios live on .auth-card and drive everything via ~ */
+.auth-card > input[name="auth-tab"]{ position:absolute; opacity:0; pointer-events:none; }
+.auth-switch{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4px; padding:4px; margin-bottom:26px;
+  border-radius:999px; background:var(--panel);
+  border:1px solid var(--line-2);
+}
+.auth-switch label{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-family:var(--ff-disp); font-weight:600; font-size:14.5px;
+  padding:11px 16px; border-radius:999px;
+  color:var(--ink-3); cursor:pointer; transition:.18s;
+  user-select:none;
+}
+.auth-switch label:hover{ color:var(--ink); }
+#tab-login:checked  ~ .auth-switch label[for="tab-login"],
+#tab-signup:checked ~ .auth-switch label[for="tab-signup"]{
+  background:var(--cyan); color:#04201d;
+  box-shadow:0 0 0 1px rgba(42,248,224,.4), 0 8px 22px -12px rgba(42,248,224,.8);
+}
+
+/* show the right panel based on which radio is checked */
+.auth-panel{ display:none; }
+#tab-login:checked  ~ #panel-login  { display:block; }
+#tab-signup:checked ~ #panel-signup { display:block; }
+
+/* ---------- form fields ---------- */
+.field{ margin-bottom:16px; }
+.field > label{
+  display:block; margin-bottom:8px;
+  font-family:var(--ff-mono); font-size:11px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3);
+}
+.input{
+  width:100%;
+  background:var(--panel-2);
+  border:1px solid var(--line-2);
+  border-radius:var(--r);
+  padding:14px 16px;
+  color:var(--ink);
+  font-family:var(--ff-body); font-size:15px;
+  outline:none; transition:.16s;
+}
+.input::placeholder{ color:var(--ink-4); }
+.input:focus{
+  border-color:var(--cyan-dim);
+  background:var(--panel);
+  box-shadow:0 0 0 3px rgba(42,248,224,.1);
+}
+
+.field-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.field-row label{ margin-bottom:0; }
+.field-link{
+  font-family:var(--ff-mono); font-size:11px; letter-spacing:.04em;
+  color:var(--cyan-dim); text-transform:none;
+}
+.field-link:hover{ color:var(--cyan); }
+
+.auth-submit{ margin-top:22px; }
+
+/* swap link under the form */
+.auth-alt{
+  text-align:center; margin-top:20px;
+  font-size:14px; color:var(--ink-3);
+}
+.auth-alt .swap{ color:var(--cyan); font-weight:600; cursor:pointer; }
+.auth-alt .swap:hover{ text-decoration:underline; }
+
+/* discreet error zone */
+.auth-error{
+  display:none;
+  margin-top:18px; padding:12px 14px;
+  border-radius:var(--r-sm);
+  border:1px solid rgba(255,84,112,.35);
+  background:rgba(255,84,112,.08);
+  color:var(--danger);
+  font-family:var(--ff-mono); font-size:12.5px; letter-spacing:.02em;
+  text-align:center;
+}
+.auth-error.show{ display:block; }
+
+.auth-foot{
+  font-family:var(--ff-mono); font-size:11px;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-4); text-align:center;
+}
+</style>
+</head>
+<body>
+
+<main class="auth">
+
+  <div>
+    <div class="auth-logo"><span class="g">G</span>AUNTLET</div>
+    <div class="auth-sub"><span class="eyebrow">Speedrun · défi · arcade</span></div>
+  </div>
+
+  <div class="card auth-card">
+    <!-- the two radios drive the whole toggle, CSS-only -->
+    <input type="radio" name="auth-tab" id="tab-login" checked>
+    <input type="radio" name="auth-tab" id="tab-signup">
+
+    <div class="auth-switch">
+      <label for="tab-login">Connexion</label>
+      <label for="tab-signup">Inscription</label>
+    </div>
+
+      <!-- ===== LOGIN PANEL ===== -->
+      <div class="auth-panel" id="panel-login">
+        <form onsubmit="return false">
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" placeholder="toi@exemple.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <div class="field-row">
+              <label for="password">Mot de passe</label>
+              <a href="#" class="field-link">Oublié ?</a>
+            </div>
+            <input class="input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button type="submit" id="btn-login" class="btn btn-primary btn-block btn-lg auth-submit">Se connecter</button>
+        </form>
+        <p class="auth-alt">Pas encore de compte ?
+          <label class="swap" for="tab-signup">Crée-en un</label>
+        </p>
+      </div>
+
+      <!-- ===== SIGNUP PANEL ===== -->
+      <div class="auth-panel" id="panel-signup">
+        <form onsubmit="return false">
+          <div class="field">
+            <label for="handle">Pseudo</label>
+            <input class="input" type="text" id="handle" name="handle" placeholder="ton_pseudo" autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="signup-email">Email</label>
+            <input class="input" type="email" id="signup-email" name="email" placeholder="toi@exemple.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="signup-password">Mot de passe</label>
+            <input class="input" type="password" id="signup-password" name="password" placeholder="8 caractères minimum" autocomplete="new-password">
+          </div>
+          <button type="submit" id="btn-signup" class="btn btn-primary btn-block btn-lg auth-submit">Créer mon compte</button>
+        </form>
+        <p class="auth-alt">Déjà un compte ?
+          <label class="swap" for="tab-login">Connecte-toi</label>
+        </p>
+      </div>
+
+    <!-- discreet shared error zone, hidden by default -->
+    <div class="auth-error" id="auth-error" role="alert" aria-live="polite"></div>
+  </div>
+
+  <div class="auth-foot">Une playlist. Dix jeux. Un seul run.</div>
+
+</main>
+
+</body>
+</html>
